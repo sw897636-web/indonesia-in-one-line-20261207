@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "output";
@@ -8,4 +8,6 @@ for (const name of readdirSync(outDir)) {
 }
 
 const line = "In Raja Ampat I floated over a reef with more fish species than anywhere on Earth, and my guide just shrugged: 'This is the boring one.'";
-writeFileSync(join(outDir, "entry.txt"), line, { encoding: "utf8", mode: 0o644 });
+const outFile = join(outDir, "entry.txt");
+writeFileSync(outFile, line, { encoding: "utf8", mode: 0o644 });
+chmodSync(outFile, 0o644);
